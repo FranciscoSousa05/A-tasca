@@ -1,4 +1,6 @@
+ 
 import { useEffect, useMemo, useState } from "react";
+
 
 
 
@@ -10,11 +12,6 @@ type MenuItem = {
   tag: string;
 };
 
-export type Experience = {
-  title: string;
-  detail: string;
-  image: string;
-};
 
 
 type Testimonial = {
@@ -46,7 +43,7 @@ const menuItems: MenuItem[] = [
   }
 ];
 
-const experiences: Experience[] = [
+const experiences: { title: string; detail: string; image: string }[] = [
   {
     title: "Degustação com vinho",
     detail: "Menu de 5 momentos com harmonização de vinhos portugueses.",
@@ -69,7 +66,7 @@ const experiences: Experience[] = [
   }
 ];
 
-export const testimonials: Testimonial[] = [
+const testimonials: Testimonial[] = [
   {
     text: "Funcionários muito simpáticos e atenciosos.Comida muito saborosa e em conta.Ambiente incrível, tanto a nível logístico como a música ambiente.Melhor restaurante de são Miguel, sem dúvida",
     author: "Pedro Silva, Penafiel"
@@ -1321,7 +1318,7 @@ body {
           <div className="reservation-copy">
             <h3>Reserva a tua mesa agora</h3>
             <p>
-              Transforma interesse em ação com um CTA final claro. Para campanhas pagas, esta secção é o ponto de maior
+              Transforma interesse em ação com um final claro. Para campanhas pagas, esta secção é o ponto de maior
               conversão.
             </p>
 
