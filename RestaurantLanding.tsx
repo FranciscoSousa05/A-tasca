@@ -101,7 +101,7 @@ function resolveImageSrc(asset: string | WebAsset): string {
 }
 
 export default function App() {
-  const [loaded, setLoaded] = useState(false);
+  const loaded = true;
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState("inicio");
   const logoSrc = useMemo(() => resolveImageSrc(tascaLogo as string | WebAsset), []);
@@ -167,8 +167,6 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    setLoaded(true);
-
     const onScroll = () => {
       setScrolled(window.scrollY > 18);
     };
@@ -1055,7 +1053,7 @@ export default function App() {
         <div className={`hero-content reveal ${loaded ? "show" : ""}`}>
           <div className="hero-copy">
             <span className="hero-pill">Cozinha tradicional portuguesa Â· AÃ§ores</span>
-            <h1>Sabor que faz fila Ã  porta</h1>
+            <h1>Sabor que faz fila à porta</h1>
             <p>
               Um espaÃ§o autÃªntico, pratos com identidade aÃ§oriana e uma experiÃªncia pensada para transformar visitas em
               clientes fiÃ©is.

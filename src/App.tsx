@@ -10,11 +10,12 @@ type MenuItem = {
   tag: string;
 };
 
-type Experience = {
+export type Experience = {
   title: string;
   detail: string;
   image: string;
 };
+
 
 type Testimonial = {
   text: string;
@@ -45,7 +46,7 @@ const menuItems: MenuItem[] = [
   }
 ];
 
-const experiences = [
+const experiences: Experience[] = [
   {
     title: "Degustação com vinho",
     detail: "Menu de 5 momentos com harmonização de vinhos portugueses.",
@@ -68,20 +69,21 @@ const experiences = [
   }
 ];
 
-const testimonials: Testimonial[] = [
+export const testimonials: Testimonial[] = [
   {
-    text: "Chegámos por recomendação e voltámos no dia seguinte. Cozinha com identidade e serviço muito humano.",
-    author: "Marta R., Lisboa"
+    text: "Funcionários muito simpáticos e atenciosos.Comida muito saborosa e em conta.Ambiente incrível, tanto a nível logístico como a música ambiente.Melhor restaurante de são Miguel, sem dúvida",
+    author: "Pedro Silva, Penafiel"
   },
   {
-    text: "Ótimo para levar clientes: ambiente elegante sem ser formal, comida impecável.",
-    author: "Tiago S., Porto"
+    text: "Maravilhoso. Excelente atendimento. Menu com pratos tipicos.Excelente para petiscos.Atendimento excelente, empregados extremamente educados e simpaticos.",
+    author: "Margarida Mendes, Fundão"
   },
   {
-    text: "A melhor experiência gastronómica que tivemos em Ponta Delgada.",
-    author: "Helena e Rui, Coimbra"
+    text: "Viajamos para Ponte Delgada por 8 dias. Comemos em A Tasca duas vezes porque amamos. Tudo era delicioso e fresco. O serviço foi excelente. Não há reservas, então você deve ir cedo para garantir um lugar. Está ficando ocupado.Recomendo totalmente. ❤️",
+    author: "Irene, Canadá"
   }
 ];
+
 
 const navSections = [
   { id: "inicio", label: "Iní­cio" },
@@ -94,10 +96,10 @@ const navSections = [
 
 
 export default function App() {
-  const [loaded, setLoaded] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const loaded = true;
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState("inicio");
-
 
   const today = useMemo(
     () =>
@@ -160,8 +162,6 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    setLoaded(true);
-
     const onScroll = () => {
       setScrolled(window.scrollY > 18);
     };
@@ -212,6 +212,8 @@ export default function App() {
     if (!target) return;
     target.scrollIntoView({ behavior: "smooth", block: "start" });
   };
+  
+  
 
   return (
     <div className="page">
@@ -386,27 +388,59 @@ body {
           filter: saturate(1.05);
         }
 
-        .hero {
-          min-height: 92vh;
-          padding: 95px 20px 65px;
-          position: relative;
-          overflow: hidden;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-        }
+       .hero {
+  position: relative;
+  min-height: 92vh;
+  overflow: hidden;
+}
 
-        .hero::before {
-          content: "";
-          position: absolute;
-          inset: 0;
-          background:
-            linear-gradient(110deg, rgba(16, 10, 8, 0.8) 10%, rgba(16, 10, 8, 0.36) 55%),
-            url("https://scontent.fpdl2-1.fna.fbcdn.net/v/t39.30808-6/309003810_480172134158689_5968153809484586690_n.png?_nc_cat=109&ccb=1-7&_nc_sid=cc71e4&_nc_ohc=A2L33TGhOhUQ7kNvwEvPM9w&_nc_oc=AdptrWSqYUYhiChXx96hN2dFBKwMRlQOYWJhqgwk7AZ0uyoS2JpGNdaqJwGc5JsL8IiuMFmi8_vnW1_DM96MFfLE&_nc_zt=23&_nc_ht=scontent.fpdl2-1.fna&_nc_gid=xVLUFmkwcaxYPx4FDYCJ4w&_nc_ss=7b289&oh=00_Af737UuhyAL_cl6PMIjqarwLGWur_IYCtRRDsG-Zx0cj-A&oe=6A17A312") center/cover no-repeat;
-          transform: scale(1.02);
-          animation: heroZoom 15s ease-out forwards;
-        }
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
 
+  background-image:
+    linear-gradient(110deg, rgba(16, 10, 8, 0.8) 10%, rgba(16, 10, 8, 0.36) 55%),
+    url("https://th.bing.com/th/id/OIP.nM6jnHo4TfeEBlJvSJC6CgHaDd?w=304&h=163&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  transform: scale(1.08);
+  animation: heroZoom 15s ease-out forwards;
+}
+
+.hero-content {
+  width: min(1120px, 100%);
+  margin: 0 auto;   /* 👈 isto corrige o descentramento */
+  display: grid;
+  grid-template-columns: 1.18fr 0.82fr;
+  gap: 28px;
+  align-items: end;
+  position: relative;
+  z-index: 2;
+  margin-top: 80px;
+}
+@media (max-width: 780px) {
+  .hero {
+    min-height: 70vh;
+  }
+
+  .hero::before {
+    background:
+      linear-gradient(110deg, rgba(16, 10, 8, 0.85) 10%, rgba(16, 10, 8, 0.5) 55%),
+      url("https://dynamic-media-cdn.tripadvisor.com/media/photo-o/19/8a/96/92/a-tasca.jpg?w=1100&h=-1&s=1") center/cover no-repeat;
+  }
+}
+  .hero {
+  position: relative;
+}
+  .hero-content {
+  position: relative;
+  z-index: 2;
+}
         .hero::after {
           content: "";
           position: absolute;
@@ -419,10 +453,13 @@ body {
         }
 
         @keyframes heroZoom {
-          from { transform: scale(1.08); }
-          to { transform: scale(1.01); }
-        }
-
+  from {
+    transform: scale(1.08);
+  }
+  to {
+    transform: scale(1.02);
+  }
+}
         .hero-content {
           width: min(1120px, 100%);
           display: grid;
@@ -511,10 +548,16 @@ body {
         }
 
         .hero-logo {
-          width: 100%;
-          display: block;
-          height: auto;
-        }
+  width: 220px;
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+@media (max-width: 780px) {
+  .hero-logo {
+    width: 140px;
+  }
+}
 
         .hero-card h3 {
           margin: 0;
@@ -589,12 +632,16 @@ body {
         }
 
         .section-head {
-          display: grid;
-          gap: 12px;
-          max-width: 760px;
-          margin-bottom: 34px;
-        }
-
+  margin: 0 auto;
+  text-align: center;
+}
+.panel-actions {
+  display: flex;
+  justify-content: center;
+}
+  .hamburger {
+  display: none;
+}
         .kicker {
           display: inline-flex;
           align-items: center;
@@ -614,12 +661,15 @@ body {
         }
 
         .section h2 {
-          margin: 0;
-          font-family: "Cormorant Garamond", serif;
-          font-size: clamp(38px, 4.8vw, 56px);
-          line-height: 0.96;
-          letter-spacing: 0.4px;
-        }
+  margin: 0;
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(38px, 4.8vw, 56px);
+  line-height: 0.96;
+  letter-spacing: 0.4px;
+  color: #1f1410;
+  font-weight: 800;
+}
+  
 
         .section-sub {
           margin: 0;
@@ -764,6 +814,21 @@ body {
           background: rgba(255, 252, 247, 0.9);
           border-radius: 18px;
           padding: 20px;
+          overflow: hidden;
+        }
+
+        .exp-image {
+          width: 100%;
+          height: 160px;
+          object-fit: cover;
+          display: block;
+          border-radius: 14px;
+          margin-bottom: 10px;
+          transition: transform 0.4s ease;
+        }
+
+        .exp-card:hover .exp-image {
+          transform: scale(1.05);
         }
 
         .exp-card h3 {
@@ -976,9 +1041,14 @@ body {
             font-size: 10px;
           }
 
-          .nav-links {
-            display: none;
-          }
+          @media (max-width: 780px) {
+  .nav-links {
+    display: flex;
+    overflow-x: auto;
+    white-space: nowrap;
+    gap: 8px;
+  }
+}
 
           .primary-cta.desktop {
             display: none;
@@ -1009,27 +1079,44 @@ body {
 
           .floating-cta {
             display: block;
-            .exp-image {
-  width: 100%;
-  height: 160px;
-  object-fit: cover;
-  border-radius: 14px;
-  margin-bottom: 10px;
-  transition: transform 0.4s ease;
+          }
+        .hamburger {
+  display: none;
+  font-size: 28px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--ink);
 }
 
-.exp-card:hover .exp-image {
-  transform: scale(1.05);
-  .exp-card {
-  overflow: hidden;
-  .exp-grid {
-  align-items: start;
+@media (max-width: 780px) {
+  .hamburger {
+    display: block;
+  }
+
+  .nav {
+    position: relative;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 60px;
+    right: 16px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    padding: 12px;
+    border-radius: 14px;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 999;
+    min-width: 180px;
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
 }
-}
-}
-}
-          }
-        }
       `}</style>
 
       <div className="top-note">
@@ -1037,36 +1124,48 @@ body {
       </div>
 
       <header className={`nav-wrap ${scrolled ? "solid" : ""}`}>
-        <nav className="nav">
-          <div className="brand">
-            <p className="brand-mark">A Tasca</p>
-            <p className="brand-copy">Ponta Delgada · São Miguel</p>
-          </div>
+  <nav className="nav">
+    <div className="brand">
+      <p className="brand-mark">A Tasca</p>
+      <p className="brand-copy">Ponta Delgada · São Miguel</p>
+    </div>
 
-          <div className="nav-links">
-            {navSections.map((section) => (
-              <button
-                key={section.id}
-                type="button"
-                className={`nav-btn ${activeSection === section.id ? "active" : ""}`}
-                onClick={() => scrollToSection(section.id)}
-              >
-                {section.label}
-              </button>
-            ))}
-          </div>
+    {/* BOTÃO HAMBURGER */}
+    <button
+      className="hamburger"
+      onClick={() => setMenuOpen(!menuOpen)}
+      aria-label="Menu"
+    >
+      ☰
+    </button>
 
-          <a className="primary-cta desktop" href="#reservas">
-            Reservar mesa
-          </a>
-        </nav>
-      </header>
+    {/* MENU */}
+    <div className={`nav-links ${menuOpen ? "open" : ""}`}>
+      {navSections.map((section) => (
+        <button
+          key={section.id}
+          className={`nav-btn ${activeSection === section.id ? "active" : ""}`}
+          onClick={() => {
+            scrollToSection(section.id);
+            setMenuOpen(false);
+          }}
+        >
+          {section.label}
+        </button>
+      ))}
+    </div>
+
+    <a className="primary-cta desktop" href="#reservas">
+      Reservar mesa
+    </a>
+  </nav>
+</header>
 
       <section id="inicio" data-section className="hero">
         <div className={`hero-content reveal ${loaded ? "show" : ""}`}>
           <div className="hero-copy">
             <span className="hero-pill">Cozinha tradicional portuguesa · Açores</span>
-            <h1>Sabor que faz fila à porta</h1>
+            <h1>Sabor que faz fila à porta</h1>
             <p>
               Um espaço autêntico, pratos com identidade açoriana e uma experiência pensada para transformar visitas em
               clientes fiéis.
@@ -1130,25 +1229,24 @@ body {
       <section id="sobre" data-section className="section">
         <div className="section-head reveal" data-reveal>
           <span className="kicker">Sobre o espaço</span>
-          <h2>Uma tasca com alma, pensada para escalar vendas</h2>
+          <h2>Um site com alma, pensado para escalar vendas</h2>
           <p className="section-sub">
-              O design do site é orientado para destacar o que torna o restaurante único, facilitar a navegação e guiar o cliente
+             O site foi desenhado para destacar o que torna o restaurante único, facilitar a navegação e guiar o cliente de forma simples até à reserva.
           </p>
         </div>
 
         <div className="about-layout reveal" data-reveal>
           <article className="about-text">
-            Na prática, quem entra no site percebe em segundos o que torna o restaurante especial, encontra os pratos
-            principais sem esforço e chega ao botão de reserva sem fricção.
+            Na prática, quem entra percebe rapidamente a identidade do espaço, encontra os pratos principais sem esforço e chega ao contacto ou reserva sem fricção.
             <br />
             <br />
-            O resultado são mais pedidos, mais reservas e melhor perceção de valor da marca.
+            O objetivo é simples: mais reservas, mais consistência e uma melhor perceção da qualidade do restaurante.
           </article>
 
           <aside className="about-note">
             <blockquote>"Não estamos só a mostrar pratos. Estamos a fechar mesas."</blockquote>
             <p>
-              Estrutura orientada para conversão com visual premium, linguagem comercial e múltiplos pontos de contacto.
+              Uma estrutura pensada para conversão, com uma apresentação limpa, clara e focada na experiência do cliente.
             </p>
           </aside>
         </div>
@@ -1157,7 +1255,7 @@ body {
       <section id="menu" data-section className="section">
         <div className="section-head reveal" data-reveal>
           <span className="kicker">Menu em destaque</span>
-          <h2>Pratos que justificam a visita e aumentam o ticket médio</h2>
+          <h2>Pratos que justificam a visita e tornam a experiência mais completa</h2>
           <p className="section-sub">
             Expor os mais pedidos com imagem forte e pressão visível ajuda o cliente a decidir mais rápido.
           </p>
@@ -1195,18 +1293,25 @@ body {
     {experiences.map((item) => (
       <article key={item.title} className="exp-card">
         <img
+          className="exp-image"
           src={item.image}
           alt={item.title}
-          style={{
-            width: "100%",
-            height: "120px",
-            objectFit: "cover",
-            display: "block"
-          }}
         />
         <h3>{item.title}</h3>
         <p>{item.detail}</p>
       </article>
+    ))}
+  </div>
+</section>
+<section className="section">
+  <h2>Reviews</h2>
+
+  <div className="testimonials">
+    {testimonials.map((t) => (
+      <div key={t.author} className="quote">
+        <p>{t.text}</p>
+        <span>{t.author}</span>
+      </div>
     ))}
   </div>
 </section>
@@ -1239,7 +1344,7 @@ body {
           <aside className="reservation-panel">
             <h4>Pronto para campanha?</h4>
             <p>
-              Este design já estã preparado para receber tráfego de Instagram, Google Ads ou influenciadores com foco em
+              Este design já está preparado para receber tráfego de Instagram, Google Ads ou influenciadores com foco em
               reservas.
             </p>
 
@@ -1247,14 +1352,7 @@ body {
               <a className="primary-cta" href="tel:+351296288880">
                 Ligar e reservar
               </a>
-              <a
-                className="secondary-cta"
-                href="https://wa.me/351296288880"
-                target="_blank"
-                rel="noreferrer"
-              >
-                WhatsApp
-              </a>
+             
             </div>
           </aside>
         </div>
@@ -1270,3 +1368,4 @@ body {
     </div>
   );
 }
+
